@@ -26,7 +26,7 @@ class LevelsCatalog {
     strategyTip:
         'Zip through the wide open inner gaps to fill outer columns first — grab green +1 ♥ squares!',
     leftTracks: [
-      // Left Outer: Short 2-brick clusters + wide 3-space & 2-space openings!
+      // Left Outer: Petrol Teal stripe + Left Inner: Espresso Cocoa / Navy dress stripes!
       TrackDefinition(
         speedUnitsPerSec: 1.32,
         direction: TrackDirection.down,
@@ -40,12 +40,12 @@ class LevelsCatalog {
           TrackSegmentSpec.bricks(1),
         ],
       ),
-      // Left Inner: Generous 3-space doorways so darting across feels empowering!
+      // Left Inner: Terracotta Rust dress stripe!
       TrackDefinition(
         speedUnitsPerSec: 1.25,
         direction: TrackDirection.down,
         initialPhaseOffset: 4.5,
-        colorTheme: TrackColorTheme.cobaltBlue,
+        colorTheme: TrackColorTheme.magentaRose,
         segments: [
           TrackSegmentSpec.bricks(2),
           TrackSegmentSpec.spaces(3),
@@ -73,7 +73,7 @@ class LevelsCatalog {
         speedUnitsPerSec: 1.32,
         direction: TrackDirection.down,
         initialPhaseOffset: 5.5,
-        colorTheme: TrackColorTheme.emeraldTeal,
+        colorTheme: TrackColorTheme.electricViolet,
         segments: [
           TrackSegmentSpec.bricks(2),
           TrackSegmentSpec.spaces(3),

@@ -35,17 +35,22 @@ jobs:
         run: |
           flutter build apk --release --no-tree-shake-icons
           cp build/app/outputs/flutter-apk/app-release.apk Fastris.apk
+          cp build/app/outputs/flutter-apk/app-release.apk KIKITRIS.apk
 
-      - name: Upload Fastris.apk Artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Fastris-Android-APK
-          path: Fastris.apk
+          name: KIKITRIS-Android-APK
+          path: |
+            Fastris.apk
+            KIKITRIS.apk
 
-      - name: Publish Direct Download Release (Fastris.apk)
+      - name: Publish Direct Download Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: "Fastris v1.0.${{ github.run_number }} (Android APK)"
-          body: "Tap **Fastris.apk** below on your Android phone to download and install Fastris!"
-          files: Fastris.apk
+          name: "KIKITRIS v1.0.${{ github.run_number }} (Android APK)"
+          body: "Tap **KIKITRIS.apk** (or **Fastris.apk**) below on your Android phone to download and install KIKITRIS!"
+          files: |
+            Fastris.apk
+            KIKITRIS.apk

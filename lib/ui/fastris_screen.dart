@@ -1,4 +1,5 @@
 import 'package:flame/game.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../game/fastris_game.dart';
@@ -7,7 +8,7 @@ import 'control_pad.dart';
 import 'game_overlays.dart';
 import 'hud_bar.dart';
 
-/// Main responsive portrait (9:16) host screen for **Fastris**.
+/// Main responsive portrait (9:16) host screen for **KIKITRIS**.
 class FastrisScreen extends StatefulWidget {
   const FastrisScreen({super.key});
 
@@ -18,6 +19,10 @@ class FastrisScreen extends StatefulWidget {
 class _FastrisScreenState extends State<FastrisScreen> {
   late final FastrisGame _game;
   final FocusNode _rootFocusNode = FocusNode();
+
+  /// Shows the hero **KIKITRIS** logo splash card on launch (and whenever the
+  /// player taps the KIKITRIS emblem in the top HUD!).
+  bool _showTitleSplash = true;
 
   @override
   void initState() {
@@ -34,6 +39,32 @@ class _FastrisScreenState extends State<FastrisScreen> {
     super.dispose();
   }
 
+  void _dismissSplashAndFocus() {
+    if (_showTitleSplash) {
+      setState(() => _showTitleSplash = false);
+    }
+    _game.audio.onUserGestureUnlock();
+    _rootFocusNode.requestFocus();
+  }
+
+  KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
+    if (_showTitleSplash && event is KeyDownEvent) {
+      if (event.logicalKey == LogicalKeyboardKey.space ||
+          event.logicalKey == LogicalKeyboardKey.enter ||
+          event.logicalKey == LogicalKeyboardKey.arrowLeft ||
+          event.logicalKey == LogicalKeyboardKey.arrowRight ||
+          event.logicalKey == LogicalKeyboardKey.arrowUp ||
+          event.logicalKey == LogicalKeyboardKey.arrowDown ||
+          event.logicalKey == LogicalKeyboardKey.keyW ||
+          event.logicalKey == LogicalKeyboardKey.keyA ||
+          event.logicalKey == LogicalKeyboardKey.keyS ||
+          event.logicalKey == LogicalKeyboardKey.keyD) {
+        setState(() => _showTitleSplash = false);
+      }
+    }
+    return _game.handleFlutterKeyEvent(event);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Listener(
@@ -47,9 +78,9 @@ class _FastrisScreenState extends State<FastrisScreen> {
       child: Focus(
         focusNode: _rootFocusNode,
         autofocus: true,
-        onKeyEvent: (_, event) => _game.handleFlutterKeyEvent(event),
+        onKeyEvent: _onKeyEvent,
         child: Scaffold(
-          backgroundColor: const Color(0xFF0B1120),
+          backgroundColor: const Color(0xFF081B33),
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -62,9 +93,14 @@ class _FastrisScreenState extends State<FastrisScreen> {
                   builder: (context, snapshot, _) {
                     return Column(
                       children: [
-                        // 1. Top Mobile HUD
+                        // 1. Top Mobile HUD with KIKITRIS Emblem + Dress Stripe Ribbon
                         FastrisHudBar(
                           snapshot: snapshot,
+                          onShowLogoSplash: () {
+                            setState(
+                                () => _showTitleSplash = !_showTitleSplash);
+                            _rootFocusNode.requestFocus();
+                          },
                           onToggleControlMode: () {
                             _game.toggleControlMode();
                             _rootFocusNode.requestFocus();
@@ -74,25 +110,27 @@ class _FastrisScreenState extends State<FastrisScreen> {
                             _rootFocusNode.requestFocus();
                           },
                           onRestart: () {
+                            setState(() => _showTitleSplash = false);
                             _game.restartLevel();
                             _rootFocusNode.requestFocus();
                           },
                           onSelectLevel: (idx) {
+                            setState(() => _showTitleSplash = false);
                             _game.loadLevel(idx);
                             _rootFocusNode.requestFocus();
                           },
                         ),
 
-                        // 2. Flame Playfield Arena — Direct 1:1 Drag ALWAYS active!
+                        // 2. Flame Playfield Arena + KIKITRIS Title Splash + Win/Game Over Overlays
                         Expanded(
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
                               GestureDetector(
                                 behavior: HitTestBehavior.opaque,
-                                onTap: () => _rootFocusNode.requestFocus(),
+                                onTap: _dismissSplashAndFocus,
                                 onPanStart: (_) {
-                                  _rootFocusNode.requestFocus();
+                                  _dismissSplashAndFocus();
                                   _game.onDragStart();
                                 },
                                 onPanUpdate: (d) =>
@@ -114,11 +152,15 @@ class _FastrisScreenState extends State<FastrisScreen> {
                                   _rootFocusNode.requestFocus();
                                 },
                               ),
+                              if (_showTitleSplash)
+                                KikitrisTitleOverlay(
+                                  onPlay: _dismissSplashAndFocus,
+                                ),
                             ],
                           ),
                         ),
 
-                        // 3. Switchable Bottom Control Deck (4-Way Hold D-Pad vs Trackpad)
+                        // 3. Switchable Bottom Control Deck
                         FastrisControlPad(
                           game: _game,
                           snapshot: snapshot,
@@ -139,15 +181,15 @@ class _FastrisScreenState extends State<FastrisScreen> {
                       aspectRatio: 9 / 16,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: const Color(0xFFFFFDF9),
                           borderRadius: BorderRadius.circular(22),
                           border: Border.all(
-                            color: const Color(0xFF334155),
+                            color: const Color(0xFF184B8C),
                             width: 3,
                           ),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0x66000000),
+                              color: Color(0x73000000),
                               blurRadius: 32,
                               offset: Offset(0, 14),
                             ),

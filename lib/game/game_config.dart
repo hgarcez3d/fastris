@@ -6,7 +6,15 @@ enum SlotFillMode {
   tapAction,
 }
 
-/// Splashy 2D color palettes for individual conveyor columns!
+/// Signature 2D column palettes sampled directly from Kiki's striped dress &
+/// the **KIKITRIS** emblem!
+///
+///Keeping existing enum identifiers so levels & tests stay clean:
+/// - [cobaltBlue]: Deep Navy Collar Stripe (`#225EA8` -> `#0D3B75`)
+/// - [emeraldTeal]: Petrol Cerulean Dress Stripe (`#1F7A9C` -> `#0F536E`)
+/// - [electricViolet]: Rich Espresso Cocoa Dress Stripe (`#5C2E1E` -> `#36190F`)
+/// - [magentaRose]: Vintage Terracotta Rust Dress Stripe (`#CF472E` -> `#9C2C1A`)
+/// - [royalIndigo]: Halftone Sky Azure Emblem (`#3B9AD9` -> `#1C6CA6`)
 enum TrackColorTheme {
   cobaltBlue,
   electricViolet,
@@ -17,50 +25,50 @@ enum TrackColorTheme {
   Color get topColor {
     switch (this) {
       case TrackColorTheme.cobaltBlue:
-        return const Color(0xFF29B6F6);
+        return const Color(0xFF225EA8);
       case TrackColorTheme.electricViolet:
-        return const Color(0xFFAB47BC);
+        return const Color(0xFF6B3623);
       case TrackColorTheme.emeraldTeal:
-        return const Color(0xFF26A69A);
+        return const Color(0xFF2284A8);
       case TrackColorTheme.magentaRose:
-        return const Color(0xFFEC407A);
+        return const Color(0xFFD64B31);
       case TrackColorTheme.royalIndigo:
-        return const Color(0xFF5C6BC0);
+        return const Color(0xFF3B9AD9);
     }
   }
 
   Color get bottomColor {
     switch (this) {
       case TrackColorTheme.cobaltBlue:
-        return const Color(0xFF0277BD);
+        return const Color(0xFF0D3B75);
       case TrackColorTheme.electricViolet:
-        return const Color(0xFF6A1B9A);
+        return const Color(0xFF3B1B10);
       case TrackColorTheme.emeraldTeal:
-        return const Color(0xFF00796B);
+        return const Color(0xFF0F5673);
       case TrackColorTheme.magentaRose:
-        return const Color(0xFFAD1457);
+        return const Color(0xFF9E2D19);
       case TrackColorTheme.royalIndigo:
-        return const Color(0xFF283593);
+        return const Color(0xFF1C6CA6);
     }
   }
 
   Color get lipColor {
     switch (this) {
       case TrackColorTheme.cobaltBlue:
-        return const Color(0xFF01436B);
+        return const Color(0xFF072247);
       case TrackColorTheme.electricViolet:
-        return const Color(0xFF38006B);
+        return const Color(0xFF210E08);
       case TrackColorTheme.emeraldTeal:
-        return const Color(0xFF004D40);
+        return const Color(0xFF083447);
       case TrackColorTheme.magentaRose:
-        return const Color(0xFF6A0036);
+        return const Color(0xFF63180B);
       case TrackColorTheme.royalIndigo:
-        return const Color(0xFF1A237E);
+        return const Color(0xFF0F446E);
     }
   }
 }
 
-/// Central tuning configuration for **Fastris**.
+/// Central tuning & palette configuration for **KIKITRIS**.
 class GameConfig {
   GameConfig._();
 
@@ -83,20 +91,12 @@ class GameConfig {
   // 2. LIVES & EXTRA LIFE PICKUP SQUARES
   // ---------------------------------------------------------------------------
 
-  /// Lives granted at the start of each level.
   static const int startingLives = 3;
-
-  /// Maximum lives cap when collecting green Extra Life squares.
   static const int maxLives = 5;
-
-  /// Brief post-crash spawn invincibility shield duration (in seconds).
   static const double respawnShieldSeconds = 1.1;
 
-  /// Interval window (in seconds) between Extra Life square spawns.
   static const double extraLifeSpawnMinSeconds = 7.5;
   static const double extraLifeSpawnMaxSeconds = 12.5;
-
-  /// How long an Extra Life square stays on the board before fading away.
   static const double extraLifeLifetimeSeconds = 9.5;
 
   // ---------------------------------------------------------------------------
@@ -127,28 +127,32 @@ class GameConfig {
   static const double arenaSideMarginUnits = 0.35;
 
   // ---------------------------------------------------------------------------
-  // 5. CORE VISUAL PALETTE
+  // 5. KIKITRIS DRESS & EMBLEM PALETTE
   // ---------------------------------------------------------------------------
 
-  static const Color arenaBackground = Color(0xFFF8FAFC);
-  static const Color corridorTint = Color(0xFFFFFFFF);
-  static const Color gridLineColor = Color(0xFFE2E8F0);
-  static const Color safeZoneTint = Color(0xFFFFF8EE);
+  /// Warm ivory-cream playfield & dress cream-stripe safe corridors!
+  static const Color arenaBackground = Color(0xFFFBF6EC);
+  static const Color corridorTint = Color(0xFFFFFDF9);
+  static const Color gridLineColor = Color(0xFFE8DEC8);
+  static const Color safeZoneTint = Color(0xFFFFF3DC);
 
-  static const Color trackBlockPrimary = Color(0xFF1565C0);
-  static const Color trackBlockDeep = Color(0xFF0D47A1);
-  static const Color trackBlockCellBorder = Color(0xFFFFFFFF);
+  /// Emblem Navy & Dress Cobalt accents.
+  static const Color trackBlockPrimary = Color(0xFF184B8C);
+  static const Color trackBlockDeep = Color(0xFF0A264D);
+  static const Color trackBlockCellBorder = Color(0xFFFFFDF9);
 
-  static const Color playerOrange = Color(0xFFFF8F00);
-  static const Color filledSlotOrange = Color(0xFFFB8C00);
-  static const Color playerOrangeDark = Color(0xFFE65100);
+  /// KIKITRIS Golden-Tangerine Logo Lettering & Dress Ochre Stripe!
+  static const Color playerOrange = Color(0xFFF5820D);
+  static const Color filledSlotOrange = Color(0xFFEB7109);
+  static const Color playerOrangeDark = Color(0xFFB84504);
 
-  /// Extra Life square vibrant emerald-green palette.
+  /// Extra Life square vibrant mint-teal accent.
   static const Color extraLifeGreenLight = Color(0xFF34D399);
   static const Color extraLifeGreen = Color(0xFF10B981);
   static const Color extraLifeGreenDark = Color(0xFF047857);
 
-  static const Color lockedWallFill = Color(0xFF0B1120);
-  static const Color lockedWallAccent = Color(0xFF1E293B);
-  static const Color dangerHighlight = Color(0xFFEF4444);
+  /// Completed Straight-Line Pillar (Deep KIKITRIS Emblem Navy-Espresso).
+  static const Color lockedWallFill = Color(0xFF0A1E3C);
+  static const Color lockedWallAccent = Color(0xFF1A365D);
+  static const Color dangerHighlight = Color(0xFFD93829);
 }

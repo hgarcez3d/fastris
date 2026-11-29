@@ -400,9 +400,9 @@ class ConveyorTrackComponent extends Component
     final ppu = m.pixelsPerUnit;
     final breath = 0.5 + 0.5 * math.sin(_pulseTime * 4.5);
 
-    // Subtle conveyor rail borders
+    // Subtle warm dress-stripe rail borders
     final railPaint = Paint()
-      ..color = const Color(0xFFBFDBFE).withValues(alpha: 0.65)
+      ..color = const Color(0xFFD8C8AE).withValues(alpha: 0.75)
       ..strokeWidth = 1.1;
     canvas.drawLine(
       Offset(colLeft, 0),

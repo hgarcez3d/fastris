@@ -27,19 +27,19 @@ class ArenaBackgroundComponent extends Component
 
     final fullRect = Rect.fromLTWH(0, 0, m.canvasWidth, m.canvasHeight);
 
-    // 1. Subtle crisp 2D vertical backdrop gradient
+    // 1. Warm KIKITRIS cream-to-sky 2D backdrop
     canvas.drawRect(
       fullRect,
       Paint()
         ..shader = ui.Gradient.linear(
           Offset.zero,
           Offset(0, m.canvasHeight),
-          const [Color(0xFFF1F6FD), Color(0xFFE8F0FA)],
+          const [Color(0xFFFDF8EE), Color(0xFFF5ECDC)],
         ),
     );
 
-    // Outer side gutters
-    final marginPaint = Paint()..color = const Color(0xFFE2ECF7);
+    // Outer side gutters in subtle vintage sky-cream
+    final marginPaint = Paint()..color = const Color(0xFFEAE1CF);
     if (m.boardLeftPx > 0) {
       canvas.drawRect(
         Rect.fromLTWH(0, 0, m.boardLeftPx, m.canvasHeight),
@@ -65,12 +65,12 @@ class ArenaBackgroundComponent extends Component
       if (lane.kind == BoardLaneKind.safeCorridor) {
         canvas.drawRect(
           laneRect,
-          Paint()..color = const Color(0xFFFFFFFF),
+          Paint()..color = GameConfig.corridorTint,
         );
-        // Faint center dotted guide in safe corridors
+        // Subtle warm stitch/stripe guide down the cream dress corridor!
         final cx = laneRect.center.dx;
         final dotPaint = Paint()
-          ..color = const Color(0xFFCBD5E1).withValues(alpha: 0.45)
+          ..color = const Color(0xFFD6C7AE).withValues(alpha: 0.55)
           ..strokeWidth = 1.2;
         for (double y = 12; y < m.canvasHeight; y += 18) {
           canvas.drawLine(Offset(cx, y), Offset(cx, y + 5), dotPaint);
@@ -131,17 +131,17 @@ class ArenaBackgroundComponent extends Component
           railLine,
         );
       } else {
-        // Moving track recessed channel
+        // Moving track recessed warm-sand channel
         canvas.drawRect(
           laneRect,
-          Paint()..color = const Color(0xFFEAF1FB),
+          Paint()..color = const Color(0xFFF3EBD9),
         );
       }
     }
 
     // 3. Subtle horizontal 1.0-unit reference grid lines
     final gridPaint = Paint()
-      ..color = const Color(0xFFDCE6F2)
+      ..color = GameConfig.gridLineColor
       ..strokeWidth = 0.9;
     final centerYUnits = m.arenaHeightUnits * 0.5;
     final firstGridY = (centerYUnits - centerYUnits.ceil()) - 0.5;

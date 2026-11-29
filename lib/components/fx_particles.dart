@@ -355,11 +355,12 @@ class FxParticlesComponent extends Component
     if (m.pixelsPerUnit <= 0) return;
     final ppu = m.pixelsPerUnit;
 
-    // 1. Return laser streaks back to Main Road
+    // 1. Return laser streaks back to Main Road (guard non-zero length for Impeller Vulkan!)
     for (final b in _beams) {
       final alpha = (b.life / b.maxLife).clamp(0.0, 1.0);
       final p1 = Offset(m.toScreenX(b.fromX), m.toScreenY(b.fromY));
       final p2 = Offset(m.toScreenX(b.toX), m.toScreenY(b.toY));
+      if ((p1 - p2).distance < 1.0) continue;
       canvas.drawLine(
         p1,
         p2,

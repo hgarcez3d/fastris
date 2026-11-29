@@ -24,9 +24,9 @@ class FastrisControlPad extends StatelessWidget {
       height: 136,
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: Color(0xFFFFFDF9),
         border: Border(
-          top: BorderSide(color: Color(0xFFE2E8F0), width: 1.2),
+          top: BorderSide(color: Color(0xFFE4D6BE), width: 1.2),
         ),
       ),
       child: snapshot.controlMode == ControlMode.dpadSwipe
