@@ -24,7 +24,7 @@ void main() {
       Icons.keyboard_arrow_up_rounded,
       Icons.keyboard_arrow_down_rounded,
     ]) {
-      final center = tester.getCenter(find.byIcon(arrowIcon));
+      final center = tester.getCenter(find.byIcon(arrowIcon).last);
       final gesture = await tester.startGesture(center);
       for (int frame = 0; frame < 150; frame++) {
         await tester.pump(const Duration(milliseconds: 16));
