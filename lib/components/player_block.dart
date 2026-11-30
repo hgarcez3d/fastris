@@ -30,6 +30,7 @@ class PlayerBlockComponent extends Component
   double shieldTimer = 0.0;
   double wallBumpTimer = 0.0;
   double wallBumpDirection = 0.0;
+  bool _wasBlockedHorizontally = false;
   bool isCrashed = false;
 
   double _animTime = 0.0;
@@ -55,6 +56,7 @@ class PlayerBlockComponent extends Component
     heldVerticalInput = 0.0;
     isCrashed = false;
     wallBumpTimer = 0.0;
+    _wasBlockedHorizontally = false;
     shieldTimer = grantShieldSeconds;
     if (withFlash) {
       spawnFlashTimer = GameConfig.spawnFlashSeconds;
@@ -170,24 +172,32 @@ class PlayerBlockComponent extends Component
           fromXUnits: xUnits,
           toXUnits: desiredX,
         );
-        if ((clampedX - desiredX).abs() > 0.005 && wallBumpTimer <= 0) {
+        final isBlockedNow = (clampedX - desiredX).abs() > 0.005;
+        if (isBlockedNow && !_wasBlockedHorizontally) {
+          _wasBlockedHorizontally = true;
           wallBumpTimer = 0.14;
           wallBumpDirection = heldHorizontalInput.sign;
           game.audio.playWallBump();
+        } else if (!isBlockedNow) {
+          _wasBlockedHorizontally = false;
         }
         xUnits = clampedX;
-      } else if (_stepTargetX != null) {
-        final diffX = _stepTargetX! - xUnits;
-        if (diffX.abs() < 0.005) {
-          xUnits = _stepTargetX!;
-          _stepTargetX = null;
-        } else {
-          final t = (GameConfig.stepHorizontalLerpSpeed * dt).clamp(0.0, 1.0);
-          final nextX = xUnits + diffX * t;
-          xUnits = game.clampHorizontalAgainstLockedWalls(
-            fromXUnits: xUnits,
-            toXUnits: nextX,
-          );
+      } else {
+        _wasBlockedHorizontally = false;
+        if (_stepTargetX != null) {
+          final diffX = _stepTargetX! - xUnits;
+          if (diffX.abs() < 0.005) {
+            xUnits = _stepTargetX!;
+            _stepTargetX = null;
+          } else {
+            final t =
+                (GameConfig.stepHorizontalLerpSpeed * dt).clamp(0.0, 1.0);
+            final nextX = xUnits + diffX * t;
+            xUnits = game.clampHorizontalAgainstLockedWalls(
+              fromXUnits: xUnits,
+              toXUnits: nextX,
+            );
+          }
         }
       }
 

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../game/fastris_game.dart';
@@ -218,45 +217,57 @@ class _HoldDirectionalButton extends StatefulWidget {
 }
 
 class _HoldDirectionalButtonState extends State<_HoldDirectionalButton> {
-  Timer? _holdDelay;
-  bool _isHolding = false;
+  int? _activePointer;
+  DateTime? _downTimestamp;
   bool _pressed = false;
 
-  void _down() {
-    setState(() => _pressed = true);
-    _isHolding = false;
-    _holdDelay?.cancel();
-    _holdDelay = Timer(const Duration(milliseconds: 95), () {
-      _isHolding = true;
-      widget.onHoldStart();
-    });
+  void _handleDown(PointerDownEvent event) {
+    if (_activePointer != null) return;
+    _activePointer = event.pointer;
+    _downTimestamp = DateTime.now();
+    if (mounted) {
+      setState(() => _pressed = true);
+    }
+    // Begin smooth continuous movement immediately with ZERO async Timers!
+    widget.onHoldStart();
   }
 
-  void _up() {
-    _holdDelay?.cancel();
-    if (_isHolding) {
-      widget.onHoldEnd();
-    } else {
+  void _handleUpOrCancel(int pointerId) {
+    if (_activePointer != pointerId) return;
+    final startedAt = _downTimestamp;
+    _activePointer = null;
+    _downTimestamp = null;
+
+    widget.onHoldEnd();
+
+    // If it was a super quick tap (< 75ms), also snap to clean lane alignment
+    if (startedAt != null &&
+        DateTime.now().difference(startedAt).inMilliseconds < 75) {
       widget.onTapStep();
     }
-    _isHolding = false;
+
     if (mounted) {
       setState(() => _pressed = false);
     }
   }
 
   @override
-  void dispose() {
-    _holdDelay?.cancel();
-    super.dispose();
+  void deactivate() {
+    if (_activePointer != null) {
+      _activePointer = null;
+      _downTimestamp = null;
+      widget.onHoldEnd();
+    }
+    super.deactivate();
   }
 
   @override
   Widget build(BuildContext context) {
     return Listener(
-      onPointerDown: (_) => _down(),
-      onPointerUp: (_) => _up(),
-      onPointerCancel: (_) => _up(),
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: _handleDown,
+      onPointerUp: (e) => _handleUpOrCancel(e.pointer),
+      onPointerCancel: (e) => _handleUpOrCancel(e.pointer),
       child: _PadCap(icon: widget.icon, pressed: _pressed),
     );
   }

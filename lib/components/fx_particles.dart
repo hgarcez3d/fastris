@@ -420,8 +420,10 @@ class FxParticlesComponent extends Component
     // 4. Floating 2D arcade text callouts
     for (final pop in _popups) {
       final alpha = (pop.life / pop.maxLife).clamp(0.0, 1.0);
-      final px = m.toScreenX(pop.xUnits).clamp(44.0, m.canvasWidth - 44.0);
-      final py = m.toScreenY(pop.yUnits).clamp(22.0, m.canvasHeight - 22.0);
+      final maxPx = math.max(44.0, m.canvasWidth - 44.0);
+      final maxPy = math.max(22.0, m.canvasHeight - 22.0);
+      final px = m.toScreenX(pop.xUnits).clamp(44.0, maxPx);
+      final py = m.toScreenY(pop.yUnits).clamp(22.0, maxPy);
 
       final tp = TextPainter(
         text: TextSpan(
